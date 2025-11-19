@@ -45,4 +45,4 @@ fi
 echo "create the singleM environment and install in it the singleM package"
 ${MAMBA_BIN} create -y -c conda-forge -c bioconda --override-channels --name singlem singlem'>='0.20.3
 echo "create the sylph environment and install in it the sylph package"
-${MAMBA_BIN} create -y -c bioconda  --name sylph 
+${MAMBA_BIN} create -y -c bioconda  --name sylph sylph
