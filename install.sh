@@ -11,7 +11,9 @@ fi
 MOTD_FNAME=/etc/update-motd.d/99-ifb
 cat << EOF > $MOTD_FNAME
 #!/bin/bash
-echo Welcome to IFB-Biosphere mOTUS (4.0.0 alpha) app!
+echo Welcome to IFB-Biosphere TaxProfiling app!
+echo Sylph environment installed
+echo to activate it, run: mamba activate sylph
 echo
 
 EOF
@@ -43,4 +45,6 @@ fi
 
 # Create the environments and install the packages in it
 echo "create the sylph environment and install in it the sylph package"
-${MAMBA_BIN} create --name sylph -y -c bioconda sylph
+${MAMBA_BIN} create --name sylph -y -c conda-forge -c bioconda sylph
+
+chown -R $LOCUSER $CONDA_ROOT_PREFIX
