@@ -1,6 +1,48 @@
-# conda create -n motus4 python=3.10 bwa=0.7.17 pysam=0.21 biopython=1.81
-# conda activate motus4
-# wget https://sunagawalab.ethz.ch/share/MOTUS/motus-tool/v4.0.0a/mOTUsv4.0.0a.tar.gz
-# tar -xzvf mOTUsv4.0.0a.tar.gz
-# cd motus-tool
-# python motus.py downloadDB
+#!/bin/bash
+
+source /etc/os-release
+LOCUSER=$ID # Set this variable according to the used distrib: ubuntu debian centos rocky
+
+if [[ -r /etc/profile.d/ifb.sh ]]; then
+  source /etc/profile.d/ifb.sh
+fi
+
+# Add a motd with usage instruction
+MOTD_FNAME=/etc/update-motd.d/99-ifb
+cat << EOF > $MOTD_FNAME
+#!/bin/bash
+echo Welcome to IFB-Biosphere mOTUS (4.0.0 alpha) app!
+echo
+
+EOF
+chmod +x /etc/update-motd.d/99-ifb
+
+
+
+CONDA_ROOT_PREFIX=${CONDA_ROOT_PREFIX:-/var/lib/miniforge}
+# CONDA_ROOT_PREFIX=$( conda info -q --base ) # slipstream client interfere with conda
+
+# Set prefered mamba command...
+echo Which mamba command is available ?
+SET_CONDA_ROOT_PREFIX="" 
+if [ -n "$( command -v micromamba )" ]; then
+    MAMBA_BIN=$( command -v micromamba )
+    export MAMBA_ROOT_PREFIX=$CONDA_ROOT_PREFIX
+    # micromamba expects to find the root prefix set by $MAMBA_ROOT_PREFIX environment variable.
+    echo Using micromamba.
+elif [ -n "$( command -v mamba )" ]; then
+    MAMBA_BIN=$( command -v mamba )
+    echo Using mamba.
+elif [ -n "$( command -v conda )" ]; then
+    MAMBA_BIN=$( command -v conda )
+    echo Using conda.
+else
+    echo Neither mamba nor conda is present, exiting.
+    return 1
+fi
+
+# Create the environments and install the packages in it
+echo "create the singleM environment and install in it the singleM package"
+${MAMBA_BIN} create -y -c conda-forge -c bioconda --override-channels --name singlem singlem'>='0.20.3
+echo "create the sylph environment and install in it the sylph package"
+${MAMBA_BIN} create -y -c bioconda  --name sylph 
