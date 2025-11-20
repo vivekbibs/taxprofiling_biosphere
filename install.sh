@@ -50,4 +50,10 @@ echo "create the sylph environment and install in it the sylph package"
 ${MAMBA_BIN} create -y -c conda-forge -c bioconda -c defaults -n sylph sylph
 echo "create the singleM environment and install in it the singleM package"
 ${MAMBA_BIN} create -y -n singlem singlem
+# configure singleM database path
+DB_PATH='/home/ubuntu/data/cloud4sams/biobank/db/singlem/S5.4.0.GTDB_r226.metapackage_20250331.smpkg.zb' >> ~/.bashrc
+echo "export SINGLEM_METAPACKAGE_PATH="${DB_PATH}" >> /home/ubuntu/.bashrc
+source /home/ubuntu/.bashrc
+
+
 chown -R $LOCUSER $CONDA_ROOT_PREFIX
