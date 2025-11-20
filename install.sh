@@ -14,6 +14,8 @@ cat << EOF > $MOTD_FNAME
 echo Welcome to IFB-Biosphere TaxProfiling app!
 echo Sylph environment installed
 echo to activate it, run: mamba activate sylph
+echo 2 Sylph databases for GTDBr226 is located at: /home/ubuntu/data/cloud4sams/biobank/db/sylph/
+echo visit https://github.com/bluenote-1577/sylph for more information
 echo SingleM environment installed
 echo to activate it, run: mamba activate singlem
 echo 
@@ -51,7 +53,7 @@ ${MAMBA_BIN} create -y -c conda-forge -c bioconda -c defaults -n sylph sylph
 echo "create the singleM environment and install in it the singleM package"
 ${MAMBA_BIN} create -y -n singlem singlem
 # configure singleM database path
-DB_PATH='/home/ubuntu/data/cloud4sams/biobank/db/singlem/S5.4.0.GTDB_r226.metapackage_20250331.smpkg.zb' >> ~/.bashrc
+DB_PATH='/home/ubuntu/data/cloud4sams/biobank/db/singlem/S5.4.0.GTDB_r226.metapackage_20250331.smpkg.zb'
 echo 'export SINGLEM_METAPACKAGE_PATH="${DB_PATH}"' >> /home/ubuntu/.bashrc
 source /home/ubuntu/.bashrc
 
