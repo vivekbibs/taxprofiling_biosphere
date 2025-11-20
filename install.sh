@@ -18,7 +18,8 @@ echo 2 Sylph databases for GTDBr226 is located at: /home/ubuntu/data/cloud4sams/
 echo visit https://github.com/bluenote-1577/sylph for more information
 echo SingleM environment installed
 echo to activate it, run: mamba activate singlem
-echo 
+echo The singleM database for GTDBr226 is located at: /home/ubuntu/data/cloud4sams/biobank/db/singlem/S5.4.0.GTDB_r226.metapackage_20250331.smpkg.zb
+echo
 
 EOF
 chmod +x /etc/update-motd.d/99-ifb
@@ -53,9 +54,7 @@ ${MAMBA_BIN} create -y -c conda-forge -c bioconda -c defaults -n sylph sylph
 echo "create the singleM environment and install in it the singleM package"
 ${MAMBA_BIN} create -y -n singlem singlem
 # configure singleM database path
-DB_PATH='/home/ubuntu/data/cloud4sams/biobank/db/singlem/S5.4.0.GTDB_r226.metapackage_20250331.smpkg.zb'
-# 1. Écrire la définition de la variable DB_PATH
-echo "DB_PATH='/home/ubuntu/data/cloud4sams/biobank/db/singlem/S5.4.0.GTDB_r226.metapackage_20250331.smpkg.zb" >> /home/ubuntu/.bashrc
+echo 'export DB_PATH="/home/ubuntu/data/cloud4sams/biobank/db/singlem/S5.4.0.GTDB_r226.metapackage_20250331.smpkg.zb"' >> /home/ubuntu/.bashrc
 echo 'export SINGLEM_METAPACKAGE_PATH="${DB_PATH}"' >> /home/ubuntu/.bashrc
 source /home/ubuntu/.bashrc
 
