@@ -54,7 +54,9 @@ echo "create the singleM environment and install in it the singleM package"
 ${MAMBA_BIN} create -y -n singlem singlem
 # configure singleM database path
 DB_PATH='/home/ubuntu/data/cloud4sams/biobank/db/singlem/S5.4.0.GTDB_r226.metapackage_20250331.smpkg.zb'
-echo 'export SINGLEM_METAPACKAGE_PATH=${DB_PATH}' >> /home/ubuntu/.bashrc
+# 1. Écrire la définition de la variable DB_PATH
+echo "DB_PATH='/home/ubuntu/data/cloud4sams/biobank/db/singlem/S5.4.0.GTDB_r226.metapackage_20250331.smpkg.zb" >> /home/ubuntu/.bashrc
+echo 'export SINGLEM_METAPACKAGE_PATH="${DB_PATH}"' >> /home/ubuntu/.bashrc
 source /home/ubuntu/.bashrc
 
 
