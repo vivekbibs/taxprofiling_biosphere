@@ -45,6 +45,6 @@ fi
 
 # Create the environments and install the packages in it
 echo "create the sylph environment and install in it the sylph package"
-${MAMBA_BIN} create --name sylph -y -c conda-forge -c bioconda sylph
+${MAMBA_BIN} create -y -c conda-forge -c bioconda -n sylph sylph
 
 chown -R $LOCUSER $CONDA_ROOT_PREFIX
