@@ -14,7 +14,9 @@ cat << EOF > $MOTD_FNAME
 echo Welcome to IFB-Biosphere TaxProfiling app!
 echo Sylph environment installed
 echo to activate it, run: mamba activate sylph
-echo
+echo SingleM environment installed
+echo to activate it, run: mamba activate singlem
+echo 
 
 EOF
 chmod +x /etc/update-motd.d/99-ifb
@@ -46,5 +48,6 @@ fi
 # Create the environments and install the packages in it
 echo "create the sylph environment and install in it the sylph package"
 ${MAMBA_BIN} create -y -c conda-forge -c bioconda -c defaults -n sylph sylph
-
+echo "create the singleM environment and install in it the singleM package"
+${MAMBA_BIN} create -y -c conda-forge -c bioconda -c defaults -n singlem singlem
 chown -R $LOCUSER $CONDA_ROOT_PREFIX
