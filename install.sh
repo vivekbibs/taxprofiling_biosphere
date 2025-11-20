@@ -49,5 +49,5 @@ fi
 echo "create the sylph environment and install in it the sylph package"
 ${MAMBA_BIN} create -y -c conda-forge -c bioconda -c defaults -n sylph sylph
 echo "create the singleM environment and install in it the singleM package"
-${MAMBA_BIN} create -y -c conda-forge -c bioconda -c defaults -n singlem singlem'>='0.20.3
+${MAMBA_BIN} create -y -c conda-forge -c bioconda -c defaults --override-channels -n singlem singlem'>='0.20.3
 chown -R $LOCUSER $CONDA_ROOT_PREFIX
