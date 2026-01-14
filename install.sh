@@ -19,6 +19,8 @@ echo visit https://github.com/bluenote-1577/sylph for more information
 echo SingleM environment installed
 echo to activate it, run: mamba activate singlem
 echo The singleM database for GTDBr226 is located at: /home/ubuntu/data/cloud4sams/biobank/db/singlem/S5.4.0.GTDB_r226.metapackage_20250331.smpkg.zb
+echo The singleM database for GlobDB-226 is located at: /home/ubuntu/data/cloud4sams/biobank/db/singlem/GlobDB_r226.metapackage_v1.smpkg
+echo visit https://wwood.github.io/singlem/ for more information
 echo
 
 EOF
